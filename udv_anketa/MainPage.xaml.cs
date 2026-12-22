@@ -13,76 +13,79 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        _timeRadios = [_morningRadio_, _dayRadio_, _eveningRadio_];
+        _timeRadios = [MorningRadio, DayRadio, EveningRadio];
+        VisitDatePicker.MaximumDate = DateTime.Today;
     }
 
     private void OnNewsToggled(object? sender, ToggledEventArgs e)
     {
         if (!e.Value)
-            _emailEntry_.Text = string.Empty;
+            EmailEntry.Text = string.Empty;
     }
 
     private void OnShowClicked(object? sender, EventArgs e)
     {
         var errors = new List<string>();
 
-        if (string.IsNullOrWhiteSpace(_nameEntry_.Text))
+        if (string.IsNullOrWhiteSpace(NameEntry.Text))
             errors.Add("укажите имя");
-        if (_drinkPicker_.SelectedIndex < 0)
+        if (NewsSwitch.IsToggled && string.IsNullOrWhiteSpace(EmailEntry.Text))
+            errors.Add("укажите почту для новостей");
+        if (DrinkPicker.SelectedIndex < 0)
             errors.Add("выберите любимый напиток");
 
         if (errors.Count > 0)
         {
-            _errorLabel_.Text = "Заполните обязательные поля: " + string.Join(", ", errors) + ".";
-            _errorLabel_.IsVisible = true;
-            _resultBorder_.IsVisible = false;
+            ErrorLabel.Text = "Заполните обязательные поля: " + string.Join(", ", errors) + ".";
+            ErrorLabel.IsVisible = true;
+            ResultBorder.IsVisible = false;
             return;
         }
 
-        _errorLabel_.IsVisible = false;
+        ErrorLabel.IsVisible = false;
 
         var time = _timeRadios.FirstOrDefault(r => r.IsChecked)?.Value as string ?? "не указано";
         var extras = new List<string>();
-        if (_syrupCheck_.IsChecked) extras.Add("добавляю сироп");
-        if (_takeawayCheck_.IsChecked) extras.Add("беру с собой");
+        if (SyrupCheck.IsChecked) extras.Add("добавляю сироп");
+        if (TakeawayCheck.IsChecked) extras.Add("беру с собой");
 
         var sb = new StringBuilder();
-        sb.AppendLine($"Имя: {_nameEntry_.Text.Trim()}");
-        sb.AppendLine($"Телефон: {Fallback(_phoneEntry_.Text)}");
-        sb.AppendLine(_newsSwitch_.IsToggled
-            ? $"Новости на почту: да ({Fallback(_emailEntry_.Text)})"
+        sb.AppendLine($"Имя: {NameEntry.Text.Trim()}");
+        sb.AppendLine($"Телефон: {Fallback(PhoneEntry.Text)}");
+        sb.AppendLine(NewsSwitch.IsToggled
+            ? $"Новости на почту: да ({EmailEntry.Text.Trim()})"
             : "Новости на почту: нет");
-        sb.AppendLine($"Напиток: {_drinkPicker_.SelectedItem}");
+        sb.AppendLine($"Напиток: {DrinkPicker.SelectedItem}");
         sb.AppendLine($"Время визита: {time}");
         sb.AppendLine($"Обычно заказываю: {(extras.Count > 0 ? string.Join(", ", extras) : "без добавок")}");
-        sb.AppendLine($"Последний визит: {_visitDatePicker_.Date:dd.MM.yyyy}");
-        sb.AppendLine($"Оценка: {_ratingSlider_.Value:F0} из 10");
-        sb.AppendLine($"Визитов в неделю: {_visitsStepper_.Value:F0}");
-        sb.Append($"Пожелания: {Fallback(_commentEditor_.Text)}");
+        sb.AppendLine($"Последний визит: {VisitDatePicker.Date:dd.MM.yyyy}");
+        sb.AppendLine($"Оценка: {RatingSlider.Value:F0} из 10");
+        sb.AppendLine($"Визитов в неделю: {VisitsStepper.Value:F0}");
+        sb.Append($"Пожелания: {Fallback(CommentEditor.Text)}");
 
-        _resultLabel_.Text = sb.ToString();
-        _resultBorder_.IsVisible = true;
+        ResultLabel.Text = sb.ToString();
+        ResultBorder.IsVisible = true;
     }
 
     private void OnClearClicked(object? sender, EventArgs e)
     {
-        _nameEntry_.Text = string.Empty;
-        _phoneEntry_.Text = string.Empty;
-        _newsSwitch_.IsToggled = false;
-        _emailEntry_.Text = string.Empty;
-        _drinkPicker_.SelectedIndex = -1;
+        NameEntry.Text = string.Empty;
+        PhoneEntry.Text = string.Empty;
+        NewsSwitch.IsToggled = false;
+        EmailEntry.Text = string.Empty;
+        DrinkPicker.SelectedIndex = -1;
         foreach (var radio in _timeRadios)
             radio.IsChecked = false;
-        _syrupCheck_.IsChecked = false;
-        _takeawayCheck_.IsChecked = false;
-        _visitDatePicker_.Date = DefaultVisitDate;
-        _ratingSlider_.Value = DefaultRating;
-        _visitsStepper_.Value = DefaultVisits;
-        _commentEditor_.Text = string.Empty;
+        SyrupCheck.IsChecked = false;
+        TakeawayCheck.IsChecked = false;
+        VisitDatePicker.Date = DefaultVisitDate;
+        RatingSlider.Value = DefaultRating;
+        VisitsStepper.Value = DefaultVisits;
+        CommentEditor.Text = string.Empty;
 
-        _errorLabel_.IsVisible = false;
-        _resultLabel_.Text = string.Empty;
-        _resultBorder_.IsVisible = false;
+        ErrorLabel.IsVisible = false;
+        ResultLabel.Text = string.Empty;
+        ResultBorder.IsVisible = false;
     }
 
     static string Fallback(string? value) =>
