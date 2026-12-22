@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:system="clr-namespace:System;assembly=netstandard"
              x:Class="udv_anketa.MainPage"
+             BackgroundColor="{AppThemeBinding Light=#FAF6F1, Dark=#1F1A17}"
              Title="Анкета">
 
     <ScrollView>
@@ -77,7 +79,7 @@
                 <Switch x:Name="NewsSwitch"
                         Grid.Row="0" Grid.Column="1"
                         IsToggled="False"
-                        OnColor="#512BD4"
+                        OnColor="#8B5E3C"
                         Toggled="OnNewsToggled" />
             </Grid>
 
@@ -142,7 +144,7 @@
             <HorizontalStackLayout Spacing="8">
                 <CheckBox x:Name="SyrupCheck"
                           IsChecked="False"
-                          Color="#512BD4" />
+                          Color="#8B5E3C" />
                 <Label Text="Добавляю сироп"
                        FontSize="15"
                        FontAttributes="None"
@@ -151,7 +153,7 @@
             <HorizontalStackLayout Spacing="8">
                 <CheckBox x:Name="TakeawayCheck"
                           IsChecked="False"
-                          Color="#2B7A4B" />
+                          Color="#8B5E3C" />
                 <Label Text="Беру с собой"
                        FontSize="15"
                        FontAttributes="None"
@@ -165,6 +167,7 @@
             <DatePicker x:Name="VisitDatePicker"
                         Format="dd.MM.yyyy"
                         MinimumDate="2020-01-01"
+                        MaximumDate="{x:Static system:DateTime.Today}"
                         Date="2026-10-10" />
 
             <!-- Slider + Label: привязка через x:Reference с явными Path и Mode -->
@@ -228,7 +231,10 @@
                         Clicked="OnShowClicked" />
                 <Button Grid.Row="0" Grid.Column="1"
                         Text="Очистить"
-                        BackgroundColor="#757575"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#8B5E3C, Dark=#D7B899}"
+                        BorderColor="{AppThemeBinding Light=#8B5E3C, Dark=#D7B899}"
+                        BorderWidth="1"
                         Clicked="OnClearClicked" />
             </Grid>
 
@@ -236,7 +242,7 @@
                     IsVisible="False"
                     Padding="14"
                     Margin="0,4,0,20"
-                    Stroke="#512BD4"
+                    Stroke="#8B5E3C"
                     StrokeThickness="2">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="10" />

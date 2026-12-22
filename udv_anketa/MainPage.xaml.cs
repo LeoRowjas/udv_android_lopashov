@@ -14,7 +14,6 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
         _timeRadios = [MorningRadio, DayRadio, EveningRadio];
-        VisitDatePicker.MaximumDate = DateTime.Today;
     }
 
     private void OnNewsToggled(object? sender, ToggledEventArgs e)
